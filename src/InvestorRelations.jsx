@@ -56,7 +56,7 @@ const InvestorRelations = () => {
         className="sticky top-0 z-50 w-full border-b border-solid border-slate-200 dark:border-border-dark bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm"
       >
         <div className="px-4 md:px-10 py-3 flex items-center justify-between max-w-[1440px] mx-auto">
-          <div className="flex items-center gap-4 text-slate-900 dark:text-white">
+          <div className="flex items-center gap-4 text-slate-900 dark:text-white cursor-pointer" onClick={() => { setInvestorMode(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
             <motion.div
               whileHover={{ rotate: 360 }}
               transition={{ duration: 0.6 }}
@@ -68,10 +68,19 @@ const InvestorRelations = () => {
           </div>
           <div className="flex items-center gap-8">
             <div className="hidden md:flex items-center gap-9">
-              <motion.a whileHover={{ scale: 1.05 }} className="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Mahsulot</motion.a>
-              <motion.a whileHover={{ scale: 1.05 }} className="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Investorlar</motion.a>
-              <motion.a whileHover={{ scale: 1.05 }} className="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Biz haqimizda</motion.a>
-              <motion.a whileHover={{ scale: 1.05 }} className="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Aloqa</motion.a>
+              <motion.a whileHover={{ scale: 1.05 }} className="text-sm font-medium leading-normal hover:text-primary transition-colors cursor-pointer" onClick={() => !investorMode ? document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }) : setInvestorMode(false)}>Mahsulot</motion.a>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                className="text-sm font-medium leading-normal hover:text-primary transition-colors"
+                onClick={() => {
+                  setInvestorMode(true);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                Investorlar
+              </motion.button>
+              <motion.a whileHover={{ scale: 1.05 }} className="text-sm font-medium leading-normal hover:text-primary transition-colors cursor-pointer" onClick={() => document.getElementById('privacy')?.scrollIntoView({ behavior: 'smooth' })}>Xavfsizlik</motion.a>
+              <motion.a whileHover={{ scale: 1.05 }} className="text-sm font-medium leading-normal hover:text-primary transition-colors cursor-pointer" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>Aloqa</motion.a>
             </div>
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -197,7 +206,7 @@ const InvestorRelations = () => {
                 </motion.div>
               </div>
 
-              {/* Jamoa Section */}
+              {/* Professional Jamoa Section - Commented out
               <div className="text-center pt-20">
                 <h2 className="text-3xl font-bold mb-12 text-slate-900 dark:text-white">Professional Jamoa</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
@@ -220,6 +229,7 @@ const InvestorRelations = () => {
                   ))}
                 </div>
               </div>
+              */}
 
               {/* Stats for Investors */}
               <div className="w-full bg-surface-dark py-16 rounded-3xl border border-border-dark overflow-hidden relative">
@@ -359,6 +369,7 @@ const InvestorRelations = () => {
 
             {/* Section Header */}
             <motion.div
+              id="features"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -575,7 +586,7 @@ const InvestorRelations = () => {
             </div>
 
             {/* Privacy Section */}
-            <div className="w-full bg-gradient-to-br from-slate-900 to-slate-800 dark:from-surface-dark dark:to-background-dark py-20 border-y border-slate-700 dark:border-border-dark">
+            <div id="privacy" className="w-full bg-gradient-to-br from-slate-900 to-slate-800 dark:from-surface-dark dark:to-background-dark py-20 border-y border-slate-700 dark:border-border-dark">
               <div className="max-w-[1200px] mx-auto px-4 md:px-10">
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -652,6 +663,7 @@ const InvestorRelations = () => {
 
             {/* CTA Section */}
             <motion.div
+              id="contact"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -705,19 +717,19 @@ const InvestorRelations = () => {
             <div>
               <h4 className="text-slate-900 dark:text-white font-bold mb-4">Platforma</h4>
               <ul className="flex flex-col gap-3 text-sm text-slate-500 dark:text-slate-400">
-                <li><motion.a whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors" href="#">Imkoniyatlar</motion.a></li>
-                <li><motion.a whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors" href="#">Integratsiyalar</motion.a></li>
-                <li><motion.a whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors" href="#">Korporativ</motion.a></li>
-                <li><motion.a whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors" href="#">Xavfsizlik</motion.a></li>
+                <li><motion.button whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors text-left" onClick={() => { setInvestorMode(false); setTimeout(() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }), 100); }}>Imkoniyatlar</motion.button></li>
+                <li><motion.button whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors text-left" onClick={() => setIsModalOpen(true)}>Integratsiyalar</motion.button></li>
+                <li><motion.button whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors text-left" onClick={() => { setInvestorMode(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Korporativ</motion.button></li>
+                <li><motion.button whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors text-left" onClick={() => { setInvestorMode(false); setTimeout(() => document.getElementById('privacy')?.scrollIntoView({ behavior: 'smooth' }), 100); }}>Xavfsizlik</motion.button></li>
               </ul>
             </div>
             <div>
               <h4 className="text-slate-900 dark:text-white font-bold mb-4">Kompaniya</h4>
               <ul className="flex flex-col gap-3 text-sm text-slate-500 dark:text-slate-400">
-                <li><motion.a whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors" href="#">Biz haqimizda</motion.a></li>
-                <li><motion.a whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors" href="#">Karyera</motion.a></li>
-                <li><motion.a whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors" href="#">Yangiliklar</motion.a></li>
-                <li><motion.a whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors" href="#">Aloqa</motion.a></li>
+                <li><motion.button whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors text-left" onClick={() => { setInvestorMode(false); setTimeout(() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }), 100); }}>Biz haqimizda</motion.button></li>
+                <li><motion.button whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors text-left" onClick={() => setIsModalOpen(true)}>Karyera</motion.button></li>
+                <li><motion.button whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors text-left" onClick={() => setInvestorMode(!investorMode)}>Yangiliklar</motion.button></li>
+                <li><motion.button whileHover={{ x: 4, color: '#f4c025' }} className="hover:text-primary transition-colors text-left" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>Aloqa</motion.button></li>
               </ul>
             </div>
             <div>
